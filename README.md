@@ -59,6 +59,20 @@ Test card: `4084 0840 8408 4081`, any future expiry date, CVV `408`.
 - `src/styles.css` holds the design tokens: cream canvas, ink text, terracotta
   accent, Instrument Serif for display type and Inter for the rest.
 
+## Deploy with Vercel
+
+Import the repository at vercel.com/new and choose the **Other** framework
+preset; `vercel.json` supplies the install, build and output settings.
+
+Add **`PAYSTACK_SECRET_KEY`** (your `sk_test_…` key) under
+Project → Settings → Environment Variables for Production and Preview, then
+redeploy — variables are only read when a deployment is built.
+
+`api/index.mjs` is the Vercel Function. It is bundled from `scripts/vercel-entry.mjs`
+by `node scripts/build-api.mjs` (run as part of the build) and must stay
+committed: Vercel decides which functions exist from the repository, before the
+build command runs.
+
 ## Deploy with Freebuff Sites
 
 `deploy.json` points at the build output once `bun run build` has run. Add
