@@ -10,6 +10,3 @@ dist
 # Freebuff workspace metadata (project id, design assets)
 .freebuff/
 dist-vercel
-
-# Bundled Vercel Function entry (built by scripts/build-api.mjs)
-api/index.mjs
