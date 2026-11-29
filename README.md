@@ -1,0 +1,65 @@
+# Kito — a gadgets shop with a Paystack checkout
+
+A storefront for nine desk and audio gadgets: desk lamp, wireless earbuds,
+laptop stand, power bank, 65 W charger, USB-C hub, mechanical keyboard, wireless
+speaker and smartwatch. Prices are in Ghana cedis; totals are calculated on the
+server.
+
+- Home page with hero, the full product grid, an about section and footer
+- Shop with category and sort filters
+- Product pages with quantity and accordions
+- Slide-out cart with quantities, a validated details form and the total
+- Checkout that creates a Paystack transaction server-side and opens the popup
+- Summary modal after payment, then a fresh page with an empty cart
+
+## Run it
+
+```sh
+bun install
+bun run dev        # http://127.0.0.1:5173
+bun run typecheck
+bun run test
+```
+
+## Paystack setup
+
+The secret key stays on the server. Copy the example file and fill it in:
+
+```sh
+cp .dev.vars.example .dev.vars
+# PAYSTACK_SECRET_KEY=sk_test_...
+```
+
+Get a test key from the Paystack dashboard under Settings → API Keys & Webhooks.
+Restart `bun run dev` after adding it. Until it is set, checkout answers 503 and
+the page says payments are not configured — no fake payments are ever simulated.
+
+How the flow works:
+
+1. `POST /api/checkout/initialize` validates the bag against the catalogue,
+   computes subtotal, delivery and total itself (never trusting the browser),
+   then calls Paystack's `/transaction/initialize` in cedis (pesewas) and returns
+   the `accessCode`.
+2. The browser loads `https://js.paystack.co/v2/inline.js` and calls
+   `new PaystackPop().checkout({ accessCode, onSuccess })`, so the amount cannot
+   be edited in the page.
+3. `GET /api/checkout/verify?reference=...` asks Paystack whether the reference
+   really succeeded and returns the amount, channel and customer email. The
+   confirmation page only claims a payment once that call says `success`.
+
+Test card: `4084 0840 8408 4081`, any future expiry date, CVV `408`.
+
+## Make it yours
+
+- `src/data/products.ts` is the catalogue and the category list. Images live in
+  `public/images`.
+- `src/app/pages/*` are the screens; `src/app/components/*` the pieces.
+- `src/worker/index.ts` is the API (`/api/checkout/initialize`,
+  `/api/checkout/verify`, `/api/newsletter`, `/api/health`).
+- `src/styles.css` holds the design tokens: cream canvas, ink text, terracotta
+  accent, Instrument Serif for display type and Inter for the rest.
+
+## Deploy with Freebuff Sites
+
+`deploy.json` points at the build output once `bun run build` has run. Add
+`PAYSTACK_SECRET_KEY` in Sites → Secrets before taking payments.

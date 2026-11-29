@@ -1,0 +1,3 @@
+# Copy to .dev.vars for local development, or add this name in Sites → Secrets
+# once deployed. Test keys start sk_test_; live keys sk_live_ and take real money.
+PAYSTACK_SECRET_KEY=sk_test_replace_me
