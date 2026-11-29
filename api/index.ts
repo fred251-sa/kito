@@ -7,5 +7,13 @@ import type { Env } from '../src/worker/index'
 // variables from Project → Settings → Environment Variables (such as
 // PAYSTACK_SECRET_KEY) arrive through process.env.
 export default {
-  fetch: (request: Request) => app.fetch(request, process.env as unknown as Env),
+  async fetch(request: Request): Promise<Response> {
+    try {
+      return await app.fetch(request, process.env as unknown as Env)
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error)
+      console.error('[kito] function failed:', error)
+      return Response.json({ error: 'The checkout server failed.', detail: message }, { status: 500 })
+    }
+  },
 }
