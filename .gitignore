@@ -9,3 +9,4 @@ dist
 
 # Freebuff workspace metadata (project id, design assets)
 .freebuff/
+dist-vercel

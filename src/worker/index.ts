@@ -7,7 +7,7 @@ import { bySlug } from '../data/products'
 // with the app; this handles the parts a storefront needs a server for: creating
 // a Paystack transaction and verifying it afterwards. The secret key never
 // leaves the server, and the amount is always calculated here from the catalogue.
-type Env = { ASSETS: Fetcher; PAYSTACK_SECRET_KEY?: string }
+export type Env = { ASSETS?: Fetcher; PAYSTACK_SECRET_KEY?: string }
 
 interface OrderLine {
   slug: string
@@ -75,7 +75,7 @@ function shortText(value: unknown, max: number): string {
 app.post('/api/checkout/initialize', async (c) => {
   const secret = c.env.PAYSTACK_SECRET_KEY?.trim()
   if (!secret) {
-    return c.json({ error: 'Payments are not configured yet. Add PAYSTACK_SECRET_KEY to .dev.vars (or Sites → Secrets), then restart.' }, 503)
+    return c.json({ error: 'Payments are not configured yet. Add PAYSTACK_SECRET_KEY to .dev.vars locally, or to the host\u2019s environment variables (Vercel → Settings → Environment Variables, or Sites → Secrets), then redeploy.' }, 503)
   }
 
   const order = await c.req.json<{ email?: unknown; name?: unknown; phone?: unknown; address?: unknown; city?: unknown; items?: unknown }>().catch(() => null)
@@ -154,6 +154,12 @@ app.post('/api/newsletter', async (c) => {
 
 app.all('/api/*', (c) => c.json({ error: 'Not found.' }, 404))
 
-app.all('*', (c) => c.env.ASSETS.fetch(c.req.raw))
+// Cloudflare serves the built frontend through the ASSETS binding. On Vercel
+// there is no binding (the CDN serves the pages and vercel.json rewrites to
+// /index.html), so anything that reaches here is genuinely missing.
+app.all('*', (c) => {
+  const assets = c.env.ASSETS
+  return assets ? assets.fetch(c.req.raw) : c.text('Not found.', 404)
+})
 
 export default app
