@@ -23,16 +23,21 @@ bun run test
 
 ## Paystack setup
 
-The secret key stays on the server. Copy the example file and fill it in:
+The secret key stays on the server. The repo already ships a `.dev.vars` file
+with a **test** key (`sk_test_…`) so checkout works the moment you clone or
+download it — no setup needed. Test keys cannot move real money.
+
+To use your own key instead, replace the value in `.dev.vars`:
 
 ```sh
-cp .dev.vars.example .dev.vars
 # PAYSTACK_SECRET_KEY=sk_test_...
 ```
 
 Get a test key from the Paystack dashboard under Settings → API Keys & Webhooks.
-Restart `bun run dev` after adding it. Until it is set, checkout answers 503 and
+Restart `bun run dev` after changing it. Without a key, checkout answers 503 and
 the page says payments are not configured — no fake payments are ever simulated.
+On a deployed host (Vercel, Freebuff) the key comes from that host's environment
+variables instead — never commit an `sk_live_` key.
 
 How the flow works:
 
