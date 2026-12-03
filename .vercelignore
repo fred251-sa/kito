@@ -1,11 +1,15 @@
-# Never upload local secrets or build output to Vercel.
-.dev.vars
-.env*
-.vercel
 node_modules
+.git
+.wrangler
+.vercel
 dist
 dist-vercel
-.wrangler
-.freebuff
-.cloud-attachments
 tests
+.cloud-attachments
+.freebuff
+*.log
+.dev.vars
+.dev.vars.*
+.env.local
+.env*.local
+README.md

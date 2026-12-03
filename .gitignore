@@ -14,5 +14,6 @@ dist
 .freebuff/
 dist-vercel
 
+# Vercel CLI link metadata and pulled local env files
 .vercel
 .env*
