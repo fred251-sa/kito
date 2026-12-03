@@ -311,7 +311,6 @@ export function CartDrawer() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            onMouseDown={(event) => event.target === event.currentTarget && window.location.assign('/')}
           >
             <motion.div
               role="dialog"
