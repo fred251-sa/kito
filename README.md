@@ -66,8 +66,13 @@ Test card: `4084 0840 8408 4081`, any future expiry date, CVV `408`.
 
 ## Deploy with Vercel
 
-Import the repository at vercel.com/new and choose the **Other** framework
-preset; `vercel.json` supplies the install, build and output settings.
+The live build is **https://kito-beta-ochre.vercel.app**. The Vercel project
+`kito` is connected to this repository on branch `main`, so every push deploys
+to production automatically.
+
+To deploy a fresh copy, import the repository at vercel.com/new and choose the
+**Other** framework preset; `vercel.json` supplies the install, build and output
+settings.
 
 Add **`PAYSTACK_SECRET_KEY`** (your `sk_test_…` key) under
 Project → Settings → Environment Variables for Production and Preview, then
