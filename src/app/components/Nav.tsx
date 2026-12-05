@@ -73,25 +73,23 @@ export function Nav() {
             </Link>
             <button
               type="button"
-              aria-label={`Cart, ${cart.count} items`}
+              aria-label={`Cart, ${cart.count} ${cart.count === 1 ? 'item' : 'items'}`}
               onClick={() => cart.setOpen(true)}
               className="relative inline-flex h-10 items-center gap-2 rounded-control px-3 text-[14px] transition-colors hover:bg-surface-2"
             >
               <ShoppingBag className="size-5" />
               <span className="hidden sm:inline">Cart</span>
-              <AnimatePresence>
-                {cart.count > 0 && (
-                  <motion.span
-                    key={cart.count}
-                    initial={{ scale: 0.6, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    exit={{ scale: 0.6, opacity: 0 }}
-                    className="grid min-w-5 place-items-center rounded-full bg-fg px-1.5 text-[11px] font-semibold tabular-nums text-bg"
-                  >
-                    {cart.count}
-                  </motion.span>
+              {/* Always rendered: the badge shows how many products are in the
+                  cart, never the quantity of any single line. */}
+              <span
+                aria-hidden
+                className={cx(
+                  'grid h-5 min-w-5 place-items-center rounded-full px-1.5 text-[11px] font-semibold tabular-nums transition-colors',
+                  cart.count > 0 ? 'bg-fg text-bg' : 'bg-surface-2 text-muted',
                 )}
-              </AnimatePresence>
+              >
+                {cart.count}
+              </span>
             </button>
           </div>
         </div>

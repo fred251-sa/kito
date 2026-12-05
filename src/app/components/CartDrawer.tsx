@@ -287,6 +287,9 @@ export function CartDrawer() {
                       <span className="font-medium tabular-nums">{money(cart.subtotal)}</span>
                     </div>
                     {error && <p className="mt-2 text-[13px] text-accent">{error}</p>}
+                    <p className="mt-3 rounded-[12px] bg-surface px-3 py-2.5 text-[12.5px] leading-relaxed text-muted">
+                      <span className="font-medium text-fg">Test Mode.</span> Use card 4084 0840 8408 4081, any future expiry date, CVV 408, PIN 1234 and OTP 123456.
+                    </p>
                     <div className="mt-4 flex flex-col gap-2 sm:flex-row-reverse">
                       <Button type="submit" size="lg" loading={status === 'starting'} className="w-full sm:flex-1">
                         {status === 'paying' ? 'Waiting for Paystack…' : 'Checkout'}
