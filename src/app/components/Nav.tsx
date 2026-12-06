@@ -78,7 +78,7 @@ export function Nav() {
               className="relative inline-flex h-10 items-center gap-2 rounded-control px-3 text-[14px] transition-colors hover:bg-surface-2"
             >
               <ShoppingBag className="size-5" />
-              <span className="hidden sm:inline">Cart</span>
+              <span className="hidden sm:inline">Cart</span>{' '}
               {/* Always rendered: the badge shows how many products are in the
                   cart, never the quantity of any single line. */}
               <span
