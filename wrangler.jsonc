@@ -8,5 +8,11 @@
     "not_found_handling": "single-page-application",
     "run_worker_first": true
   },
+  // TEST key only. Kept here as a plaintext var so `npm run dev` and
+  // `npm run preview` both take payments from a fresh clone without setup.
+  // Never put an sk_live_ key in this file.
+  "vars": {
+    "PAYSTACK_SECRET_KEY": "sk_test_e0540b2f10d21bbe8c7ee5d3ee4f508bad9ef6f6"
+  },
   "observability": { "enabled": true }
 }

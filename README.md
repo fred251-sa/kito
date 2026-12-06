@@ -14,18 +14,29 @@ server.
 
 ## Run it
 
+Requires Node 20+ (or Bun). From a fresh clone:
+
 ```sh
-bun install
-bun run dev        # http://127.0.0.1:5173
-bun run typecheck
-bun run test
+npm install
+npm run dev        # http://127.0.0.1:5173
 ```
+
+To check the production build locally, including the API:
+
+```sh
+npm run build
+npm run preview    # serves the built site and the worker API
+```
+
+`bun install` / `bun run dev` work the same way if you prefer Bun.
 
 ## Paystack setup
 
-The secret key stays on the server. The repo already ships a `.dev.vars` file
-with a **test** key (`sk_test_…`) so checkout works the moment you clone or
-download it — no setup needed. Test keys cannot move real money.
+The secret key stays on the server. The repo already ships a **test** key
+(`sk_test_…`) in `.dev.vars` **and** in `wrangler.jsonc` (`vars`), so checkout
+works the moment you clone or download it — in `npm run dev` and in
+`npm run build && npm run preview`, with no setup. Test keys cannot move real
+money.
 
 To use your own key instead, replace the value in `.dev.vars`:
 
