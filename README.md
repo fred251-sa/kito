@@ -66,7 +66,8 @@ How the flow works:
    be edited in the page.
 3. `GET /api/checkout/verify?reference=...` asks Paystack whether the reference
    really succeeded and returns the amount, channel and customer email. The
-   confirmation page only claims a payment once that call says `success`.
+   popup only reports success after Paystack confirms the charge, and the
+   confirmation page shows that reference, the amount and the items bought.
 
 Test card: `4084 0840 8408 4081`, any future expiry date, CVV `408`.
 

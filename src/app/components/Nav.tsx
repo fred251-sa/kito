@@ -74,6 +74,9 @@ export function Nav() {
             <button
               type="button"
               aria-label={`Cart, ${cart.count} ${cart.count === 1 ? 'item' : 'items'}`}
+              aria-live="polite"
+              data-cart-count={cart.count}
+              title={`Cart: ${cart.count} ${cart.count === 1 ? 'item' : 'items'}`}
               onClick={() => cart.setOpen(true)}
               className="relative inline-flex h-10 items-center gap-2 rounded-control px-3 text-[14px] transition-colors hover:bg-surface-2"
             >
