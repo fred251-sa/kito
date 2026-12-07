@@ -288,7 +288,7 @@ export function CartDrawer() {
                     </div>
                     {error && <p className="mt-2 text-[13px] text-accent">{error}</p>}
                     <p className="mt-3 rounded-[12px] bg-surface px-3 py-2.5 text-[12.5px] leading-relaxed text-muted">
-                      <span className="font-medium text-fg">Test Mode.</span> Use card 4084 0840 8408 4081, any future expiry date, CVV 408, PIN 1234 and OTP 123456.
+                      <span className="font-medium text-fg">Test Mode.</span> In the Paystack window choose <span className="font-medium text-fg">Pay with Card</span>, then use card 4084 0840 8408 4081, any future expiry date, CVV 408, PIN 1234 and OTP 123456.
                     </p>
                     <div className="mt-4 flex flex-col gap-2 sm:flex-row-reverse">
                       <Button type="submit" size="lg" loading={status === 'starting'} className="w-full sm:flex-1">

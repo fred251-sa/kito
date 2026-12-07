@@ -69,7 +69,9 @@ How the flow works:
    popup only reports success after Paystack confirms the charge, and the
    confirmation page shows that reference, the amount and the items bought.
 
-Test card: `4084 0840 8408 4081`, any future expiry date, CVV `408`.
+In the Paystack window choose **Pay with Card**, then use test card
+`4084 0840 8408 4081`, any future expiry date, CVV `408`, PIN `1234` and OTP
+`123456`.
 
 ## Make it yours
 
