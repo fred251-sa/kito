@@ -50,6 +50,11 @@ the page says payments are not configured — no fake payments are ever simulate
 On a deployed host (Vercel, Freebuff) the key comes from that host's environment
 variables instead — never commit an `sk_live_` key.
 
+If the site is opened as plain static files with no server of its own (for
+example a static preview of the build output), the checkout falls back to the
+published API at `https://kito-beta-ochre.vercel.app`, so the order is still
+validated and priced on a server before the Paystack popup opens.
+
 How the flow works:
 
 1. `POST /api/checkout/initialize` validates the bag against the catalogue,

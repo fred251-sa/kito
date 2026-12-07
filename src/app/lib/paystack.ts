@@ -38,14 +38,56 @@ export interface InitializeInput {
   items: { slug: string; option?: string; quantity: number }[]
 }
 
-/** Creates the Paystack transaction on the server. The amount is fixed there. */
-export async function initializePayment(input: InitializeInput): Promise<{ accessCode: string; reference: string; total: number }> {
-  const response = await fetch('/api/checkout/initialize', {
+interface Payment {
+  accessCode: string
+  reference: string
+  total: number
+}
+
+/** The same API, published. Used when the shop is opened as plain static files. */
+const HOSTED_API = 'https://kito-beta-ochre.vercel.app'
+
+function postOrder(url: string, input: InitializeInput) {
+  return fetch(url, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(input),
   })
-  const body = (await response.json().catch(() => ({}))) as { accessCode?: string; reference?: string; total?: number; error?: string }
-  if (!response.ok || !body.accessCode) throw new Error(body.error ?? 'We could not start the payment.')
-  return { accessCode: body.accessCode, reference: body.reference ?? '', total: body.total ?? 0 }
+}
+
+function readPayment(body: unknown): Payment | null {
+  const value = body as { accessCode?: string; reference?: string; total?: number } | null
+  if (!value?.accessCode) return null
+  return { accessCode: value.accessCode, reference: value.reference ?? '', total: value.total ?? 0 }
+}
+
+/** Creates the Paystack transaction on the server. The amount is fixed there. */
+export async function initializePayment(input: InitializeInput): Promise<Payment> {
+  // First choice: the API that ships with this copy (the worker on Vercel or
+  // Cloudflare, or Vite's dev/preview server).
+  let response: Response | null = null
+  let body: unknown = null
+  try {
+    response = await postOrder('/api/checkout/initialize', input)
+    body = await response.json().catch(() => null)
+    const payment = readPayment(body)
+    if (response.ok && payment) return payment
+  } catch {
+    response = null
+  }
+
+  const localError = (body as { error?: string } | null)?.error
+  const status = response?.status ?? 0
+  // A real validation answer from our own API is final. A missing route (404,
+  // 405, 501, 503) or an HTML page means this copy has no backend of its own.
+  const noBackend = !response || !body || [404, 405, 501, 503].includes(status)
+  if (!noBackend) throw new Error(localError ?? 'We could not start the payment.')
+
+  // Static copies (GitHub Pages, opening the built files directly) fall back to
+  // the published API, so the same server still validates and prices the order.
+  const hosted = await postOrder(`${HOSTED_API}/api/checkout/initialize`, input).catch(() => null)
+  const hostedBody = (await hosted?.json().catch(() => null)) as { error?: string } | null
+  const payment = readPayment(hostedBody)
+  if (hosted?.ok && payment) return payment
+  throw new Error(hostedBody?.error ?? 'We could not start the payment.')
 }

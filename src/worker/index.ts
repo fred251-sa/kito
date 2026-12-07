@@ -43,6 +43,12 @@ const app = new Hono<{ Bindings: Env }>()
 
 app.use('/api/*', bodyLimit({ maxSize: 16 * 1024, onError: (c) => c.json({ error: 'Request is too large.' }, 413) }))
 app.use('/api/*', async (c, next) => {
+  // The same API is reachable from a static copy of the shop (GitHub Pages,
+  // a plain file preview, etc.), so allow checkout calls from any origin.
+  c.header('Access-Control-Allow-Origin', '*')
+  c.header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+  c.header('Access-Control-Allow-Headers', 'content-type')
+  if (c.req.method === 'OPTIONS') return c.body(null, 204)
   await next()
   c.header('Cache-Control', 'no-store')
 })
