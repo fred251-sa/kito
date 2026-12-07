@@ -105,9 +105,6 @@ app.post('/api/checkout/initialize', async (c) => {
       amount: Math.round(total * 100), // Paystack takes cedis in pesewas (100 to the cedi).
       currency: CURRENCY,
       reference,
-      // Open straight on the card form. In test mode that is the card with the
-      // published test number, so checking out never needs a channel switch.
-      channels: ['card'],
       metadata: {
         customer_name: shortText(order.name, 120),
         phone: shortText(order.phone, 32),
